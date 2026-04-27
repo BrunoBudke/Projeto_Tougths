@@ -1,23 +1,20 @@
-const {Datatypes} = require('sequelize');
+const { DataTypes } = require('sequelize');
 const db = require('../db/conn');
 
 const User = db.define('User', {
     name: {
-        type: Datatypes.STRING,
+        type: DataTypes.STRING,
         required: true,
     },
     email: {
-        type: Datatypes.STRING,
+        type: DataTypes.STRING,
         required: true,
         unique: true,
     },
     password: {
-        type: Datatypes.STRING,
+        type: DataTypes.STRING,
         required: true,
-        unique: true,
     }
-    }
-
-)
+});
 
 module.exports = User;

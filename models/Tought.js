@@ -1,18 +1,14 @@
-const {Datatypes} = require('sequelize');
-
+const { DataTypes } = require('sequelize');
 const db = require('../db/conn');
-
 const User = require('./user');
-
-// User //
 
 const Tought = db.define('Tought', {
     title: {
-        type: Datatypes.STRING,
+        type: DataTypes.STRING,
         allowNull: false,
         required: true,
     }
-})
+});
 
 Tought.belongsTo(User);
 User.hasMany(Tought);

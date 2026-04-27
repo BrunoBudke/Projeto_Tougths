@@ -1,16 +1,12 @@
-const sequelize = require('sequelize');
+const { Sequelize } = require('sequelize');
 
-
-const sequelize = new sequelize('thoughts', 'root', '', {
+const sequelize = new Sequelize('thoughts', 'root', '', {
     host: 'localhost',
     dialect: 'mysql'
 });
 
-try {
-    sequelize.authenticate();
-    console.log('Conexao com o banco de dados estabelecida com sucesso!');
-} catch (error) {
-    console.error('Nao foi possivel conectar ao banco de dados', error);
-}
+sequelize.authenticate()
+    .then(() => console.log('Conexao com o banco de dados estabelecida com sucesso!'))
+    .catch(error => console.error('Nao foi possivel conectar ao banco de dados', error));
 
 module.exports = sequelize;
